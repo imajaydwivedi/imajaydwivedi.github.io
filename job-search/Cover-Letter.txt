@@ -18,6 +18,7 @@ Resume: https://ajaydwivedi.com/go/resume
 Blog: https://ajaydwivedi.com
 Recognitions: https://ajaydwivedi.com/go/rewards
 LinkedIn Recommendations: https://www.linkedin.com/in/imajaydwivedi/details/recommendations/
+SQLMonitor Demo: https://sqlmonitor.ajaydwivedi.com
 
 I am available for database, DevOps, and SRE roles on 7 days' notice. I am open to full remote work, or hybrid within India. I would welcome a conversation about how I can help your team.
 
