@@ -1,0 +1,6 @@
+{
+  "Root directory": "./",
+  "Install command": "echo \"no build\"",
+  "Build command": "mkdir -p public/img; cp img/Ajay-Kumar-Dwivedi.jpeg public/img/; cp index.html public/; cp Ajay_Kumar_Dwivedi.pdf public/",
+  "Output directory": "public"
+}
