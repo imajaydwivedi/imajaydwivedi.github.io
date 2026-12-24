@@ -1,316 +1,640 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>README</title>
-  <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
-    code{white-space: pre-wrap;}
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
-  <link rel="stylesheet" href="css/design-light.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajay Kumar Dwivedi | Site Reliability Engineer</title>
+<meta name="description" content="Ajay Kumar Dwivedi — Site Reliability Engineer with 15+ years keeping production systems reliable. Infrastructure automation, CI/CD, observability, on-call and incident response across AWS, Azure and on-prem.">
+<meta property="og:title" content="Ajay Kumar Dwivedi | Site Reliability Engineer">
+<meta property="og:description" content="SRE with 15+ years of production experience · Infrastructure automation · Observability · 24x7 on-call · Creator of SQLMonitor (500+ servers monitored)">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07090f; --card:rgba(255,255,255,.035); --card-brd:rgba(255,255,255,.09);
+    --text:#eef2f9; --muted:#9aa7bd; --muted2:#5d6b82;
+    --accent:#ff9900; --accent2:#ffb84d; --green:#34d399; --blue:#38bdf8; --violet:#a78bfa; --pink:#f472b6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--accent);text-decoration:none}
+  ::selection{background:var(--accent);color:#0a0e14}
+  h1,h2,h3,.logo{font-family:'Space Grotesk','Inter',sans-serif}
+
+  /* ---------- PRELOADER ---------- */
+  #preloader{position:fixed;inset:0;z-index:1000;background:#05070c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:preHide .7s ease 3.4s forwards}
+  #preloader .pl-name{font-family:'Space Grotesk';font-size:clamp(26px,6vw,44px);font-weight:700;color:#fff;letter-spacing:-.5px;overflow:hidden}
+  #preloader .pl-name span{display:inline-block;animation:plUp .8s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes plUp{from{transform:translateY(110%);opacity:0}to{transform:translateY(0);opacity:1}}
+  #preloader .pl-count{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--accent)}
+  #preloader .pl-bar{width:min(280px,60vw);height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+  #preloader .pl-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--pink));transition:width .15s}
+  #preloader.done{transform:translateY(-100%);transition:transform .8s cubic-bezier(.7,0,.2,1)}
+  @keyframes preHide{to{transform:translateY(-100%);visibility:hidden}}
+
+  /* ---------- CUSTOM CURSOR ---------- */
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:999;border-radius:50%;transform:translate(-50%,-50%);display:none}
+  .cursor-dot{width:7px;height:7px;background:var(--accent)}
+  .cursor-ring{width:36px;height:36px;border:1.5px solid rgba(255,153,0,.55);transition:width .25s,height .25s,border-color .25s,background .25s}
+  .cursor-ring.grow{width:58px;height:58px;background:rgba(255,153,0,.08);border-color:rgba(255,153,0,.9)}
+  html.has-cursor,html.has-cursor a,html.has-cursor .btn{cursor:none}
+  html.has-cursor .cursor-dot,html.has-cursor .cursor-ring{display:block}
+
+  /* ---------- SCROLL PROGRESS ---------- */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--pink),var(--violet));z-index:300}
+
+  /* ---------- AMBIENT BACKGROUND ---------- */
+  .aurora{position:fixed;inset:0;z-index:-3;overflow:hidden;background:var(--bg)}
+  .aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+  .aurora .a1{width:560px;height:560px;background:#ff9900;top:-180px;right:-120px;opacity:.20;animation:drift1 26s ease-in-out infinite alternate}
+  .aurora .a2{width:520px;height:520px;background:#2563eb;bottom:-220px;left:-140px;opacity:.22;animation:drift2 32s ease-in-out infinite alternate}
+  .aurora .a3{width:380px;height:380px;background:#7c3aed;top:38%;left:55%;opacity:.14;animation:drift1 38s ease-in-out infinite alternate-reverse}
+  @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(-90px,60px) scale(1.15)}}
+  @keyframes drift2{from{transform:translate(0,0) scale(1)}to{transform:translate(80px,-50px) scale(1.1)}}
+  .grid-overlay{position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+            mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+  .noise{position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+
+  /* ---------- NAV ---------- */
+  nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;width:min(1120px,calc(100% - 28px));
+    background:rgba(10,13,22,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border:1px solid var(--card-brd);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+  .nav-in{padding:0 22px;height:60px;display:flex;justify-content:space-between;align-items:center}
+  .logo{font-size:18px;font-weight:700;letter-spacing:.3px;color:#fff}
+  .logo span{color:var(--accent)}
+  .logo small{display:block;font-family:'Inter';font-size:9.5px;font-weight:600;letter-spacing:2.5px;color:var(--muted2);text-transform:uppercase}
+  nav ul{list-style:none;display:flex;gap:26px}
+  nav ul a{color:var(--muted);font-size:13.5px;font-weight:500;transition:color .2s;position:relative}
+  nav ul a::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:var(--accent);transition:width .25s}
+  nav ul a:hover{color:#fff}
+  nav ul a:hover::after{width:100%}
+  @media(max-width:640px){nav ul{gap:16px}nav ul a{font-size:12.5px}.logo small{display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:158px 24px 70px;text-align:center}
+  .hero-in{max-width:940px;margin:0 auto}
+  .hero-id{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid var(--card-brd);border-radius:999px;padding:6px 18px 6px 7px;margin-bottom:26px;backdrop-filter:blur(6px)}
+  .hero-id img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+  .hero-id .who{text-align:left;line-height:1.25}
+  .hero-id .who b{color:#fff;font-size:13.5px;display:block}
+  .hero-id .who span{color:var(--green);font-size:11.5px;font-weight:600}
+  .hero h1{font-size:clamp(52px,11vw,118px);line-height:.98;font-weight:700;color:#fff;letter-spacing:-2.5px;text-transform:uppercase}
+  .hero h1 .line{display:block;overflow:hidden}
+  .hero h1 .line span{display:inline-block;animation:heroUp 1s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1 .line:nth-child(2) span{animation-delay:.12s}
+  @keyframes heroUp{from{transform:translateY(105%)}to{transform:translateY(0)}}
+  .hero h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2) 35%,var(--pink) 70%,var(--violet));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+  @keyframes shine{to{background-position:200% 0}}
+  .hero .role{font-family:'JetBrains Mono',monospace;font-size:clamp(15px,2.6vw,20px);color:var(--muted);margin-top:26px;font-weight:500;min-height:1.6em}
+  .hero .role .typed{color:var(--accent2)}
+  .hero .role .caret{display:inline-block;width:9px;color:var(--accent);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero .sub{font-size:16.5px;color:var(--muted);max-width:640px;margin:14px auto 0}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:14px;font-size:15px;font-weight:600;transition:box-shadow .2s,background .2s;will-change:transform}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),#ff7a18);color:#131313;box-shadow:0 8px 30px rgba(255,153,0,.35)}
+  .btn-primary:hover{box-shadow:0 14px 38px rgba(255,153,0,.45);color:#131313}
+  .btn-ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--card-brd);backdrop-filter:blur(6px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+  .hero-news{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:13.5px;color:var(--muted);background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.35);padding:7px 16px;border-radius:999px;transition:background .2s}
+  .hero-news:hover{background:rgba(167,139,250,.16);color:#fff}
+  .hero-news b{color:var(--violet);font-weight:700}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:860px;margin:56px auto 0}
+  .stat{background:var(--card);border:1px solid var(--card-brd);border-radius:18px;padding:22px 10px;backdrop-filter:blur(8px);transition:transform .25s,border-color .25s}
+  .stat:hover{transform:translateY(-4px);border-color:rgba(255,153,0,.45)}
+  .stat .num{font-family:'Space Grotesk';font-size:36px;font-weight:700;color:#fff;line-height:1}
+  .stat .num em{font-style:normal;color:var(--accent);font-size:22px}
+  .stat .lbl{font-size:12px;color:var(--muted);margin-top:7px;letter-spacing:.6px;text-transform:uppercase;font-weight:600}
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{overflow:hidden;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);padding:15px 0;margin-top:74px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .marquee-track{display:flex;gap:44px;width:max-content;animation:scrollx 30s linear infinite;font-family:'JetBrains Mono',monospace;font-size:13.5px;color:var(--muted2);white-space:nowrap}
+  .marquee-track span b{color:var(--accent);font-weight:500}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTIONS ---------- */
+  section{max-width:1120px;margin:0 auto;padding:84px 24px 8px}
+  .sec-head{margin-bottom:36px}
+  .sec-label{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+  .sec-title{font-family:'Space Grotesk';font-size:clamp(30px,5vw,42px);font-weight:700;color:#fff;letter-spacing:-.5px}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  .card{background:var(--card);border:1px solid var(--card-brd);border-radius:20px;padding:28px;backdrop-filter:blur(8px);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;background:linear-gradient(135deg,rgba(255,153,0,.5),transparent 40%,transparent 60%,rgba(167,139,250,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+  .card:hover::before{opacity:1}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+  .card h3{font-size:13px;letter-spacing:2px;color:var(--accent);margin-bottom:12px;font-family:'JetBrains Mono',monospace;font-weight:500}
+  .card p{color:var(--muted);font-size:15.5px}
+  .card p b{color:var(--text)}
+  .about-photo{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .about-photo img{width:74px;height:74px;border-radius:20px;object-fit:cover;border:2px solid rgba(255,153,0,.6);box-shadow:0 10px 30px rgba(255,153,0,.25)}
+  .about-photo .ap-name{font-family:'Space Grotesk';font-size:19px;font-weight:700;color:#fff;line-height:1.2}
+  .about-photo .ap-role{font-size:13px;color:var(--muted)}
+  .dir{display:flex;flex-direction:column;gap:12px}
+  .step{background:var(--card);border:1px solid var(--card-brd);border-radius:16px;padding:17px 20px;font-size:14.5px;color:var(--text);backdrop-filter:blur(8px)}
+  .step .n{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:#0b0e14;background:var(--accent);border-radius:6px;padding:2.5px 8px;margin-right:10px;letter-spacing:1px}
+  .step.dim{color:var(--muted)}
+  .step.dim .n{background:rgba(255,255,255,.14);color:var(--muted)}
+
+  /* Experience */
+  .exp-list{display:grid;gap:16px}
+  .exp h3{font-size:19px;letter-spacing:0;text-transform:none;font-family:'Space Grotesk';font-weight:600;color:#fff;margin:0 0 4px;line-height:1.35}
+  .exp .co{font-size:15px;color:var(--text);font-weight:600}
+  .exp .co span{color:var(--muted);font-weight:500}
+  .exp .when{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted2);margin-bottom:14px;letter-spacing:.3px}
+  .exp ul{list-style:none;display:grid;gap:8px}
+  .exp li{color:var(--muted);font-size:14.5px;padding-left:18px;position:relative}
+  .exp li::before{content:"▸";position:absolute;left:0;top:0;color:var(--accent)}
+  .exp li b{color:var(--text);font-weight:600}
+  .exp.current{background:linear-gradient(150deg,rgba(255,153,0,.07),rgba(255,255,255,.03) 45%,rgba(124,58,237,.06))}
+  .doc-link{font-weight:600;font-size:14.5px;display:inline-block;margin-top:22px}
+  .doc-link:hover{text-decoration:underline}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px}
+  .skill{background:var(--card);border:1px solid var(--card-brd);border-radius:18px;padding:22px;backdrop-filter:blur(8px);transition:transform .25s,border-color .25s}
+  .skill:hover{transform:translateY(-4px);border-color:rgba(255,153,0,.45)}
+  .skill img{width:42px;height:42px}
+  .skill .ic{font-size:30px;line-height:42px}
+  .skill .nm{font-weight:700;color:#fff;font-size:16px;margin-top:12px;font-family:'Space Grotesk'}
+  .skill .lv{font-size:13px;color:var(--muted);margin-top:3px}
+  .other{margin-top:16px}
+  .other h3{margin-bottom:14px}
+
+  /* Projects — bento + tilt */
+  .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;perspective:1200px}
+  @media(max-width:820px){.projects-grid{grid-template-columns:1fr}}
+  .project{display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease;transform-style:preserve-3d}
+  .project.featured{grid-column:span 2;background:linear-gradient(150deg,rgba(255,153,0,.09),rgba(255,255,255,.03) 45%,rgba(124,58,237,.08))}
+  @media(max-width:820px){.project.featured{grid-column:span 1}}
+  .project h3{font-size:19.5px;color:#fff;letter-spacing:0;text-transform:none;font-family:'Space Grotesk';font-weight:600;margin:12px 0 8px;line-height:1.35}
+  .project p{flex:1}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+  .tag.devops{background:rgba(255,153,0,.14);color:var(--accent2);border:1px solid rgba(255,153,0,.4)}
+  .tag.aws{background:rgba(56,189,248,.12);color:var(--blue);border:1px solid rgba(56,189,248,.4)}
+  .tag.product{background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.4)}
+  .tag.research{background:rgba(167,139,250,.12);color:var(--violet);border:1px solid rgba(167,139,250,.4)}
+  .pills{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 4px}
+  .pill{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:3.5px 10px;border-radius:8px}
+  .plink{font-weight:600;font-size:14.5px;margin-top:12px;display:inline-block}
+  .plink:hover{text-decoration:underline}
+
+  /* Certifications */
+  .certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+  .cert{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--card-brd);border-radius:18px;padding:22px;backdrop-filter:blur(8px);transition:transform .25s,border-color .25s}
+  .cert:hover{transform:translateY(-3px);border-color:rgba(255,153,0,.4)}
+  .cert .badge-ic{font-size:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .cert h3{font-size:15.5px;color:#fff;font-family:'Inter';font-weight:700;letter-spacing:0;text-transform:none;margin:0 0 3px;line-height:1.4}
+  .cert p{font-size:13.5px;color:var(--muted)}
+  .cert .verify{font-size:13px;font-weight:600}
+
+  /* Contact */
+  .contact-box{text-align:center;background:linear-gradient(150deg,rgba(255,153,0,.10),rgba(255,255,255,.03) 50%,rgba(124,58,237,.10));border:1px solid var(--card-brd);border-radius:26px;padding:56px 30px;backdrop-filter:blur(8px)}
+  .contact-box h3{font-size:clamp(23px,4vw,30px);color:#fff;font-family:'Space Grotesk';letter-spacing:-.3px;text-transform:none;margin-bottom:10px}
+  .contact-box p{color:var(--muted);max-width:560px;margin:0 auto}
+  .contact-links{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+
+  /* Footer */
+  footer{text-align:center;padding:70px 24px 40px;color:var(--muted2);font-size:13.5px;overflow:hidden}
+  footer b{color:var(--muted)}
+  .foot-clock{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted);margin-bottom:18px}
+  .foot-clock b{color:var(--accent2);font-weight:500}
+  .giant{font-family:'Space Grotesk';font-weight:700;font-size:clamp(52px,13.5vw,168px);line-height:.95;letter-spacing:-2px;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);user-select:none;margin:6px 0 22px;transition:color 1s}
+  .giant:hover{color:rgba(255,153,0,.14)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+    #preloader{display:none}
+  }
+</style>
+<noscript><style>#preloader{display:none}.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<h1 id="ajay-kumar-dwivedi">Ajay Kumar Dwivedi</h1>
-<dl>
-<dt><span class="iconify" data-icon="charm:person"></span> <a
-href="https://ajaydwivedi.com/">ajaydwivedi.com</a></dt>
-<dd>
-<span class="iconify" data-icon="tabler:brand-github"></span> <a
-href="https://github.com/imajaydwivedi">github.com/imajaydwivedi</a>
-</dd>
-<dd>
-<span class="iconify" data-icon="tabler:phone"></span> <a
-href="https://wa.me/9868534271">(+91) 986-853-4271</a>
-</dd>
-<dt><span class="iconify" data-icon="ic:outline-location-on"></span>
-Hyderabad, Telangana, India</dt>
-<dd>
-<span class="iconify" data-icon="tabler:brand-linkedin"></span> <a
-href="https://linkedin.com/in/imajaydwivedi/">linkedin.com/in/imajaydwivedi</a>
-</dd>
-<dd>
-<span class="iconify" data-icon="tabler:mail"></span> <a
-href="mailto:ajay.dwivedi2007@gmail.com">ajay.dwivedi2007@gmail.com</a>
-</dd>
-</dl>
-<h2 id="profile">Profile</h2>
-<p>Site Reliability Engineer with 15+ years of experience, I automate
-infrastructure using DevOps CI/CD pipelines leveraging scripting tools
-like PowerShell, Python, Ansible, GitHub Actions, Containers etc. I
-build monitoring and alerting systems using tools like Python,
-PowerShell, Flask, Prometheus and Grafana for both On-Prem and Cloud
-platform (AWS &amp; Azure).</p>
-<h2 id="core-competencies">Core Competencies</h2>
-<ul>
-<li>AWS | Ansible | RDS | Python</li>
-<li>SQL | PostgreSQL | Monitoring | CI/CD</li>
-<li>Infrastructure as Code | Automation | Kubernetes | Terraform</li>
-<li>EC2 | Cloud Infrastructure | On-Call | Capacity Planning</li>
-<li>Customer-Facing</li>
-</ul>
-<h2 id="skills">Skills</h2>
-<ul>
-<li><strong>Databases:</strong> SQLServer, PostgreSQL, SQLite, RDS,
-Azure SQL, Managed Instance, Aurora</li>
-<li><strong>Programming Languages:</strong> SQL, PowerShell, Python,
-JavaScript, HTML / CSS, Shell Scripting</li>
-<li><strong>Tools and Frameworks:</strong> Git, Linux, Ansible, Flask,
-Django, GitHub Actions, VS Code, Grafana, Prometheus, KVM
-Virtualization, Container, Podman, Docker, Ubuntu, RHEL, PowerShell DSC,
-Infrastructure as Code (IaC)</li>
-<li><strong>Cloud Platforms:</strong> AWS, Azure</li>
-<li><strong>High Availability &amp; Disaster Recovery:</strong>
-Clustering, Availability Groups, Mirroring, Log Shipping, Replication,
-Disk Stripping, RAID, Multi Subnet Setup</li>
-<li><strong>Languages:</strong> English (proficient), Hindi
-(native)</li>
-</ul>
-<h2 id="experience">Experience</h2>
-<dl>
-<dt><strong>Tessell</strong></dt>
-<dd>
-<em>February 2026 – September 2026</em>
-</dd>
-<dd>
-<em>Principal Solution Architect - SQL Server</em>
-</dd>
-</dl>
-<ul>
-<li>Designed CentOS-2-RHEL Migration automation using Python &amp;
-Ansible for PostgreSQL</li>
-<li>Wrote SAGA workflows using Kubernetes &amp; dockerized environment
-to build Tessell Database As a Service platform on AWS and Azure.</li>
-<li>Built DBaaS for deploying SQLServer on AWS EC2 &amp; Azure VM</li>
-<li>Wrote Python-based SAGA workload to build Tessell DBaaS on Cloud
-Infrastructure</li>
-<li>Worked with customers to debug production bugs &amp; implement fixes
-during 24x7 on-call support</li>
-<li>Added Monitoring feature for Data &amp; Log file growth using
-SQLExporter, Prometheus &amp; Victoria Metrics</li>
-<li>Added enhancements to support Change Data Capture &amp;
-transactional Replication</li>
-</ul>
-<dl>
-<dt><strong>AngelOne</strong></dt>
-<dd>
-<em>February 2022 – February 2026</em>
-</dd>
-<dd>
-<em>Senior Site Reliability Engineer (DevOps)</em>
-</dd>
-</dl>
-<ul>
-<li>Automated AWS RDS/Aurora PostgreSQL database deployment &amp;
-maintenance using Terraform</li>
-<li>Built SQLMonitor monitoring tool with dashboards that helped in
-capacity planning &amp; estimate required space for next couple of years
-based on past growth</li>
-<li>Automated multi datacenter HA &amp; Standalone PostgreSQL setup
-using Ansible</li>
-<li>Automated disk, connectivity, patroni health, and backup alerts for
-PostgreSQL servers using Python</li>
-<li>Saved 80 hours/week SRE effort with single click GitHub Action based
-PostgreSQL Cluster deployment &amp; Configuration using Ansible
-Playbook.</li>
-<li>Automated common database teams activities like installation,
-configuration, monitoring and alerting using PowerShell, Flask, Python,
-TSQL, Grafana, and PagerDuty for On-Prem and Cloud Managed
-Instances</li>
-<li>Developed DB AI Agent using Ollama (LLM) and LangChain for
-Performance Monitoring &amp; Troubleshooting</li>
-<li>Created GitHub Repo based baselining of servers to ease monitoring
-and baselining using Prometheus and Grafana</li>
-<li>Baselined all Windows &amp; Linux servers using Prometheus and
-Grafana</li>
-</ul>
-<dl>
-<dt><strong>Arcesium</strong></dt>
-<dd>
-<em>May 2020 – February 2022</em>
-</dd>
-<dd>
-<em>Database Reliability Engineer</em>
-</dd>
-</dl>
-<ul>
-<li>Resolved 100s of incidents by moving 38 TB AG databases with
-PowerShell.</li>
-<li>Automated/Upgraded 30 Critical SQLClusters/AGs in 12 hours avoiding
-week long downtime.</li>
-<li>Improved database reliability with automated ScriptOut of entire
-SQLServer Instances for Disaster Recovery.</li>
-<li>Built automations to prevent common issues like tempdbSaver,
-LogSaver etc.</li>
-</ul>
-<dl>
-<dt><strong>TiVo</strong></dt>
-<dd>
-<em>February 2018 – May 2020</em>
-</dd>
-<dd>
-<em>Database Administrator</em>
-</dd>
-</dl>
-<ul>
-<li>Reduced 80% performance incidents by building Delta Index
-Defragmentation automation for replicated &amp; HADR databases.</li>
-<li>Saved 40+ hours by automating SQLServer deployment and configuration
-using PowerShell.</li>
-<li>Reduced 80% transactional replication issues with latency
-infra.</li>
-</ul>
-<dl>
-<dt><strong>United Health Group</strong></dt>
-<dd>
-<em>October 2016 – February 2018</em>
-</dd>
-<dd>
-<em>Senior SQL DBA</em>
-</dd>
-</dl>
-<ul>
-<li>Fixed multiple critical customer-facing performance &amp; deployment
-issues by directly interacting with them</li>
-<li>Saved $1 million/year via DB Space Capacity Automation.</li>
-<li>Improved 50% performance issues with reduced VLDBs maintenance
-time.</li>
-</ul>
-<dl>
-<dt><strong>Ericsson Global</strong></dt>
-<dd>
-<em>June 2015 – October 2016</em>
-</dd>
-<dd>
-<em>Technical Lead</em>
-</dd>
-</dl>
-<ul>
-<li>3x Performance Improvement via advanced query optimization like
-Recursive CTE and Table Partitioning.</li>
-<li>Led 18+ developers for best practices and guidelines.</li>
-</ul>
-<dl>
-<dt><strong>TATA Consultancy Services</strong></dt>
-<dd>
-<em>March 2011 – June 2015</em>
-</dd>
-<dd>
-<em>SQL DBA Developer</em>
-</dd>
-</dl>
-<ul>
-<li>Saved 20+ hours/week by Automating core DBA tasks using dynamic
-SQL.</li>
-<li>Moved 250+ large tables with each having billions of records using
-SSIS in 45 hours.</li>
-<li>Built data warehouse ETL pipelines using Pentaho &amp; Kettle for
-high volume Liquor Retail stores.</li>
-</ul>
-<h2 id="projects">Projects</h2>
-<dl>
-<dt><strong>SQLMonitor</strong></dt>
-<dd>
-<em>January 2021 – Present</em>
-</dd>
-<dd>
-<em>Open source Enterprise grade SQLServer monitoring tool</em> (<a
-href="https://github.com/imajaydwivedi/SQLMonitor">GitHub</a>)
-</dd>
-</dl>
-<ul>
-<li>Built using TSQL, PowerShell, Python, and Grafana.</li>
-<li>Successfully monitoring 500+ SQLServers across environments.</li>
-<li>Observability alerts to Slack, PagerDuty and Email</li>
-<li>Inbuilt auto action to Clear &amp; Resolve</li>
-</ul>
-<dl>
-<dt><strong>AI Agent</strong></dt>
-<dd>
-<em>October 2025 – Present</em>
-</dd>
-<dd>
-<em>AI Agent to help application users troubleshoot database performance
-issues interactively through portal &amp; Slack</em> (<a
-href="https://github.com/imajaydwivedi/SQLMonitor/tree/dev/AI-Agent">GitHub</a>)
-</dd>
-</dl>
-<ul>
-<li>Built using Python, LangChain, Ollama, and SQLMonitor</li>
-<li>Successfully handling developers/application users in Database
-Performance tuning</li>
-</ul>
-<dl>
-<dt><strong>HadrSync</strong></dt>
-<dd>
-<em>January 2021 – Present</em>
-</dd>
-<dd>
-<em>PowerShell module that synchronizes all objects across Replicas in
-Availability Groups</em> (<a
-href="https://github.com/imajaydwivedi/HadrSync">GitHub</a>)
-</dd>
-</dl>
-<ul>
-<li>Ensures zero sync issues during failovers/DRs.</li>
-<li>Detects &amp; synchronizes even delta changes like changes in
-passwords, definition etc.</li>
-</ul>
-<h2 id="certifications">Certifications</h2>
-<ul>
-<li>Microsoft Certified Professional - Database Querying (October
-2013)</li>
-<li>Microsoft Certified Professional - Database Administration (December
-2013)</li>
-<li>BrentOzarUnlimited Mastering SQLServer (November 2022)</li>
-<li>SQLSkills Blackbelt Professional (June 2023)</li>
-</ul>
-<h2 id="education">Education</h2>
-<dl>
-<dt><strong>Bachelor of Engineering in Electronics &amp; Communication
-Engineering</strong></dt>
-<dd>
-<em>July 2006 – June 2010</em>
-</dd>
-<dd>
-RustamJi Institute of Technology, Gwalior, Madhya Pradesh
-</dd>
-</dl>
-<h2 id="awards-and-honors">Awards and Honors</h2>
-<ul>
-<li><strong>Tech Titan</strong>, AngelOne for 10x Performance
-Optimization on Prod SQLServer (2022)</li>
-<li><strong>Sapphire</strong>, United Health Group for Innovation and
-automations (2017)</li>
-</ul>
-<h2 id="availability">Availability</h2>
-<p>Notice Period: 7 Days | Open to Relocation | Open to remote
-opportunities</p>
-<p><br></p>
-<h6 id="download-the-cv-in-pdf-format-.-last-update-jan-2025."><a
-href="Ajay_Kumar_Dwivedi.pdf">Download the CV in PDF format</a> . Last
-update Jan 2025.</h6>
-<h6 id="this-cv-uses-my-markdown-resume.">This CV uses my <a
-href="https://github.com/imajaydwivedi/imajaydwivedi.github.io/blob/main/README.md">Markdown
-Resume.</a></h6>
-<h6 id="light-dark"><a href="./">Light 🌕</a> <a href="dark.html">Dark
-🌑</a></h6>
+
+<div id="preloader">
+  <div class="pl-name"><span>AJAY DWIVEDI</span></div>
+  <div class="pl-bar"><i id="plfill"></i></div>
+  <div class="pl-count"><span id="plnum">0</span>%</div>
+</div>
+
+<div class="cursor-dot" id="cdot"></div>
+<div class="cursor-ring" id="cring"></div>
+<div id="progress"></div>
+<div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="grid-overlay"></div>
+<div class="noise"></div>
+
+<nav>
+  <div class="nav-in">
+    <div class="logo">Ajay<span>.</span><small>Site Reliability</small></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-id">
+      <img src="img/Ajay-Kumar-Dwivedi.jpeg" alt="Ajay Kumar Dwivedi">
+      <div class="who"><b>Ajay Kumar Dwivedi</b><span>● Open to SRE roles · 7-day notice</span></div>
+    </div>
+    <h1><span class="line"><span>Ajay</span></span><span class="line"><span class="grad">Dwivedi</span></span></h1>
+    <div class="role">&lt; <span class="typed">Site Reliability Engineer</span><span class="caret">|</span> /&gt;</div>
+    <p class="sub">15+ years keeping production systems reliable. I automate infrastructure with CI/CD, Terraform and Ansible, build the monitoring and alerting behind it, and carry the on-call pager for SLA-bound services on AWS, Azure and on-prem. My deepest roots are in SQL Server and PostgreSQL.</p>
+    <div class="hero-btns">
+      <a href="https://github.com/imajaydwivedi" class="btn btn-primary magnetic" target="_blank" rel="noopener noreferrer">GitHub →</a>
+      <a href="https://linkedin.com/in/imajaydwivedi" class="btn btn-ghost magnetic" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="#projects" class="btn btn-ghost magnetic">See My Work</a>
+    </div>
+    <br>
+    <a class="hero-news" href="https://github.com/imajaydwivedi/sqlmonitor" target="_blank" rel="noopener noreferrer"><b>NEW</b> SQLMonitor — open-source observability for 500+ servers →</a>
+    <div class="stats">
+      <div class="stat"><div class="num"><span data-count="15">0</span><em>+</em></div><div class="lbl">Years in Production</div></div>
+      <div class="stat"><div class="num"><span data-count="500">0</span><em>+</em></div><div class="lbl">Servers Monitored</div></div>
+      <div class="stat"><div class="num"><span data-count="80">0</span><em> hrs</em></div><div class="lbl">SRE Effort Saved / Week</div></div>
+      <div class="stat"><div class="num"><span data-count="180">0</span><em>+</em></div><div class="lbl">Clusters Migrated</div></div>
+    </div>
+  </div>
+  <div class="marquee"><div class="marquee-track" id="mtrack">
+    <span><b>$</b> terraform apply</span><span><b>$</b> ansible-playbook</span><span><b>$</b> github actions ci/cd</span><span><b>$</b> prometheus · grafana alerts</span><span><b>$</b> pagerduty · incident response</span><span><b>$</b> kubectl get pods</span><span><b>$</b> aws ec2 · azure vm</span><span><b>$</b> python · powershell · bash</span>
+  </div></div>
+</header>
+
+<section id="about">
+  <div class="sec-head reveal">
+    <div class="sec-label">// 01 — About</div>
+    <div class="sec-title">Who I Am</div>
+  </div>
+  <div class="about-grid">
+    <div class="card reveal">
+      <div class="about-photo">
+        <img src="img/Ajay-Kumar-Dwivedi.jpeg" alt="Ajay Kumar Dwivedi">
+        <div><div class="ap-name">Ajay Kumar Dwivedi</div><div class="ap-role">Site Reliability Engineer · Hyderabad, India</div></div>
+      </div>
+      <h3>THE SHORT VERSION</h3>
+      <p>I am a <b>Site Reliability Engineer</b> with 15+ years of experience running production systems. I automate infrastructure using <b>CI/CD pipelines</b> and scripting in PowerShell, Python, Ansible and GitHub Actions, and I build <b>monitoring and alerting</b> with Prometheus, Grafana and PagerDuty for on-prem and cloud (AWS and Azure). I work through <b>incidents, root cause analysis and SLA commitments</b> on 24x7 on-call, and I keep failover, recovery and capacity planning ahead of growth. I am the creator of <b>SQLMonitor</b> and <b>HadrSync</b>, and I bring deep database reliability experience from SQL Server and PostgreSQL.</p>
+    </div>
+    <div class="dir reveal">
+      <div class="step"><span class="n">NOW</span> Open to Site Reliability Engineer roles — remote or relocation</div>
+      <div class="step"><span class="n">FOCUS</span> Reliability · Automation · Observability · Incident response</div>
+      <div class="step dim"><span class="n">EDU</span> B.E. Electronics &amp; Communication — RustamJi Institute of Technology, Gwalior (2010)</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="sec-head reveal">
+    <div class="sec-label">// 02 — Experience</div>
+    <div class="sec-title">Reliability in Production</div>
+  </div>
+  <div class="exp-list">
+
+    <div class="card exp current reveal">
+      <h3>Principal Solution Architect - SQL Server</h3>
+      <div class="co">Tessell <span>· Database as a Service platform</span></div>
+      <div class="when">February 2026 – September 2026</div>
+      <ul>
+        <li><b>Platform reliability:</b> built a distributed DBaaS control plane on Docker and Kubernetes with Python SAGA workflows, deploying across AWS, Azure and GCP and cutting provisioning time to <b>20 minutes</b></li>
+        <li><b>Observability:</b> added data and log growth monitoring with SQLExporter, Prometheus and VictoriaMetrics; added CDC and transactional replication enhancements</li>
+        <li><b>Migration automation:</b> designed CentOS-to-RHEL PostgreSQL migration with Python and Ansible — <b>180+ clusters</b> migrated with 15 minutes of downtime each</li>
+        <li><b>On-call and incidents:</b> ran 24x7 production support, using root cause analysis to debug issues and ship fixes for customers</li>
+        <li><b>Leadership:</b> technical leadership on DBaaS architecture covering provisioning, high availability and day-2 operations; mentored engineers</li>
+      </ul>
+    </div>
+
+    <div class="card exp reveal">
+      <h3>Senior Site Reliability Engineer (DevOps)</h3>
+      <div class="co">AngelOne</div>
+      <div class="when">February 2022 – February 2026</div>
+      <ul>
+        <li><b>Toil reduction:</b> saved <b>80 hours per week</b> of SRE effort with single-click GitHub Actions workflows that deploy and configure PostgreSQL clusters with Ansible</li>
+        <li><b>Infrastructure as code:</b> automated AWS RDS, Aurora and RDS for SQL Server deployment and maintenance with Terraform; built multi-datacenter HA and standalone PostgreSQL setups with Ansible</li>
+        <li><b>Observability:</b> built <b>SQLMonitor</b> with capacity-planning dashboards; baselined all Windows and Linux servers through a GitHub repo-based approach with Prometheus and Grafana; alerts for disk, connectivity, Patroni health and backups in Python</li>
+        <li><b>Incident response:</b> ran 24x7 on-call for SQL Server and PostgreSQL meeting SLA commitments; owned business continuity and failover testing; wrote runbooks and knowledge base articles for on-call engineers</li>
+        <li><b>Security and compliance:</b> automated single-click TDE certificate rotation, helped customers adopt Always Encrypted, built a credential manager applying least privilege to service accounts, and implemented access hardening and privileged-access auditing</li>
+        <li><b>Performance:</b> diagnosed production bottlenecks, plan regressions and deadlocks with Query Store, Extended Events and DMVs; delivered a <b>10x performance optimization</b> recognized with the Tech Titan award</li>
+        <li><b>Developer tooling:</b> built an LLM-based DB agent with Ollama and LangChain to help teams troubleshoot performance issues</li>
+      </ul>
+    </div>
+
+    <div class="card exp reveal">
+      <h3>Database Reliability Engineer</h3>
+      <div class="co">Arcesium</div>
+      <div class="when">May 2020 – February 2022</div>
+      <ul>
+        <li><b>Zero-downtime-minded upgrades:</b> upgraded <b>30 critical clusters and Availability Groups in 12 hours</b>, avoiding a week-long downtime</li>
+        <li><b>Incident recovery:</b> resolved hundreds of incidents, including moving <b>38 TB</b> of AG databases with PowerShell</li>
+        <li><b>Disaster recovery:</b> automated scripted export of entire instances for DR; built automation to prevent common failures such as tempdb and log growth (tempdbSaver, LogSaver)</li>
+        <li><b>Self-service:</b> built single-click audit infrastructure so application teams can generate reports on access, data changes and security events</li>
+      </ul>
+    </div>
+
+    <div class="card exp reveal">
+      <h3>Database Administrator</h3>
+      <div class="co">TiVo</div>
+      <div class="when">February 2018 – May 2020</div>
+      <ul>
+        <li><b>Backup and recovery:</b> built a resilient backup strategy with Ola Hallengren's solution, including integrity checks and recovery testing, with single-click full recovery</li>
+        <li><b>Reliability metrics:</b> reduced replication issues by <b>80%</b> with latency monitoring, and performance incidents by <b>80%</b> with automated index maintenance</li>
+        <li><b>Delivery pipeline:</b> implemented change management with SQL Database Projects, DACPAC and GitHub Actions; saved 40+ hours by automating deployments with PowerShell</li>
+        <li><b>Monitoring:</b> implemented monitoring and alerting with Datadog</li>
+      </ul>
+    </div>
+
+    <div class="card exp reveal">
+      <h3>Senior SQL DBA</h3>
+      <div class="co">United Health Group</div>
+      <div class="when">October 2016 – February 2018</div>
+      <ul>
+        <li>Improved performance by <b>50%</b> and reduced VLDB maintenance time</li>
+        <li>Handled production incident management on 24x7 on-call, debugging and fixing customer-facing issues</li>
+        <li>Saved <b>$1 million per year</b> through database capacity automation</li>
+      </ul>
+    </div>
+
+    <div class="card exp reveal">
+      <h3>Technical Lead</h3>
+      <div class="co">Ericsson Global</div>
+      <div class="when">June 2015 – October 2016</div>
+      <ul>
+        <li>Achieved a <b>3x performance improvement</b> through query optimization, including recursive CTEs and table partitioning</li>
+        <li>Mentored 18+ developers on best practices and guidelines</li>
+      </ul>
+    </div>
+
+    <div class="card exp reveal">
+      <h3>SQL DBA Developer</h3>
+      <div class="co">TATA Consultancy Services</div>
+      <div class="when">March 2011 – June 2015</div>
+      <ul>
+        <li>Saved 20+ hours per week by automating core operations tasks with dynamic SQL</li>
+        <li>Moved 250+ large tables, each with billions of records, using SSIS bulk loads in 45 hours</li>
+        <li>Built data warehouse ETL pipelines with Pentaho and Kettle for high-volume retail stores</li>
+      </ul>
+    </div>
+
+  </div>
+  <a class="doc-link plink reveal" href="Ajay_Kumar_Dwivedi.pdf" target="_blank" rel="noopener noreferrer">Download the full CV (PDF) →</a>
+</section>
+
+<section id="skills">
+  <div class="sec-head reveal">
+    <div class="sec-label">// 03 — Skills</div>
+    <div class="sec-title">SRE Toolkit</div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill reveal"><div class="ic">🛠️</div><div class="nm">Reliability &amp; Incidents</div><div class="lv">On-call · RCA · SLA ownership · Runbooks</div></div>
+    <div class="skill reveal"><img src="https://skillicons.dev/icons?i=terraform" alt="Terraform" loading="lazy"><div class="nm">Terraform</div><div class="lv">Infrastructure as Code · RDS · EC2</div></div>
+    <div class="skill reveal"><img src="https://skillicons.dev/icons?i=ansible" alt="Ansible" loading="lazy"><div class="nm">Ansible</div><div class="lv">Playbooks · Multi-DC HA setup</div></div>
+    <div class="skill reveal"><img src="https://skillicons.dev/icons?i=githubactions" alt="GitHub Actions" loading="lazy"><div class="nm">CI/CD</div><div class="lv">GitHub Actions · DACPAC · Source-controlled deploys</div></div>
+    <div class="skill reveal"><img src="https://skillicons.dev/icons?i=prometheus" alt="Prometheus" loading="lazy"><div class="nm">Observability</div><div class="lv">Prometheus · Grafana · Datadog · PagerDuty</div></div>
+    <div class="skill reveal"><img src="https://skillicons.dev/icons?i=docker" alt="Docker" loading="lazy"><div class="nm">Docker</div><div class="lv">Containers · Podman · Multi-stage builds</div></div>
+    <div class="skill reveal"><img src="https://skillicons.dev/icons?i=kubernetes" alt="Kubernetes" loading="lazy"><div class="nm">Kubernetes</div><div class="lv">Orchestration · DBaaS control plane · Day-2 ops</div></div>
+    <div class="skill reveal"><img src="https://skillicons.dev/icons?i=aws" alt="AWS" loading="lazy"><div class="nm">AWS</div><div class="lv">EC2 · RDS · Aurora · Cloud infrastructure</div></div>
+    <div class="skill reveal"><img src="https://skillicons.dev/icons?i=azure" alt="Azure" loading="lazy"><div class="nm">Azure</div><div class="lv">Virtual Machines · Managed Instance · SQL DB</div></div>
+    <div class="skill reveal"><img src="https://skillicons.dev/icons?i=python" alt="Python" loading="lazy"><div class="nm">Python</div><div class="lv">Automation · Flask · APIs</div></div>
+    <div class="skill reveal"><img src="https://skillicons.dev/icons?i=powershell" alt="PowerShell" loading="lazy"><div class="nm">PowerShell</div><div class="lv">Automation · Modules · DSC</div></div>
+    <div class="skill reveal"><img src="https://skillicons.dev/icons?i=linux" alt="Linux" loading="lazy"><div class="nm">Linux</div><div class="lv">RHEL · Ubuntu · Shell scripting</div></div>
+    <div class="skill reveal"><img src="https://skillicons.dev/icons?i=postgres" alt="PostgreSQL" loading="lazy"><div class="nm">Databases</div><div class="lv">SQL Server · PostgreSQL · Patroni · Aurora</div></div>
+  </div>
+  <div class="card other reveal">
+    <h3>RELIABILITY FUNDAMENTALS</h3>
+    <div class="pills">
+      <span class="pill">High Availability &amp; DR</span><span class="pill">Failover Testing</span><span class="pill">Business Continuity</span><span class="pill">Capacity Planning</span><span class="pill">Cost Optimization</span><span class="pill">Patching &amp; Upgrades</span><span class="pill">Security &amp; Least Privilege</span><span class="pill">Always On AGs</span><span class="pill">Clustering</span><span class="pill">Log Shipping</span><span class="pill">Replication</span><span class="pill">TDE</span><span class="pill">Always Encrypted</span><span class="pill">ITIL</span><span class="pill">Ola Hallengren</span><span class="pill">Multi-Subnet</span><span class="pill">RAID</span>
+    </div>
+    <h3 style="margin-top:22px">ALSO WORKED WITH</h3>
+    <div class="pills">
+      <span class="pill">Kubernetes</span><span class="pill">KVM</span><span class="pill">Git</span><span class="pill">Grafana</span><span class="pill">SQLExporter</span><span class="pill">VictoriaMetrics</span><span class="pill">Flask</span><span class="pill">Django</span><span class="pill">JavaScript</span><span class="pill">T-SQL</span><span class="pill">SSIS</span><span class="pill">Pentaho</span><span class="pill">Ollama</span><span class="pill">LangChain</span><span class="pill">Streamlit</span><span class="pill">Podman</span><span class="pill">SQLite</span><span class="pill">RDS</span><span class="pill">Azure SQL</span>
+    </div>
+    <div class="pills"><span class="pill">English (proficient)</span><span class="pill">Hindi (native)</span></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-head reveal">
+    <div class="sec-label">// 04 — Projects</div>
+    <div class="sec-title">What I've Built</div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="card project featured reveal tilt">
+      <div class="tags"><span class="tag devops">Open Source</span><span class="tag aws">Featured</span></div>
+      <h3>SQLMonitor — Open-Source Observability Platform</h3>
+      <p>An enterprise-grade monitoring and alerting platform that watches <b>500+ servers</b> across environments. It sends alerts to Slack, PagerDuty and email, includes built-in auto-actions that clear and resolve issues on their own, and its dashboards support capacity planning and storage forecasts.</p>
+      <div class="pills"><span class="pill">Observability</span><span class="pill">Grafana</span><span class="pill">PagerDuty</span><span class="pill">PowerShell</span><span class="pill">Python</span><span class="pill">T-SQL</span></div>
+      <a class="plink" href="https://github.com/imajaydwivedi/sqlmonitor" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+    </div>
+
+    <div class="card project reveal tilt">
+      <div class="tags"><span class="tag research">AI</span><span class="tag product">Oct 2025 – Present</span></div>
+      <h3>AI Troubleshooting Agent</h3>
+      <p>An LLM-powered assistant that lets application teams investigate performance problems themselves through a portal and Slack. Every answer is grounded in queries against monitoring data, shows the query behind it, and has guardrails against write statements, so teams can troubleshoot performance problems themselves.</p>
+      <div class="pills"><span class="pill">Python</span><span class="pill">LangChain</span><span class="pill">Ollama</span><span class="pill">Streamlit</span></div>
+      <a class="plink" href="https://github.com/imajaydwivedi" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+    </div>
+
+    <div class="card project reveal tilt">
+      <div class="tags"><span class="tag aws">Availability Groups</span></div>
+      <h3>HadrSync — Failover Consistency</h3>
+      <p>A PowerShell module that synchronizes all objects across Availability Group replicas so failovers and DR events don't cause drift. It detects and syncs delta changes — passwords, definitions and more — for <b>zero sync issues</b> during failovers.</p>
+      <div class="pills"><span class="pill">PowerShell</span><span class="pill">DR</span><span class="pill">Failover</span></div>
+      <a class="plink" href="https://github.com/imajaydwivedi" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+    </div>
+
+    <div class="card project reveal tilt">
+      <div class="tags"><span class="tag devops">Automation</span></div>
+      <h3>SQLDBATools — Ops Automation Module</h3>
+      <p>A PowerShell module for operations automation: server inventory, disk and capacity estimation, backup history, permission audits and maintenance setup. It cut manual toil by <b>60% across 120+ servers</b>, with Grafana dashboards, auto-clearing alerts and alert suppression. Published to PSGallery.</p>
+      <div class="pills"><span class="pill">PowerShell</span><span class="pill">Grafana</span><span class="pill">PSGallery</span></div>
+      <a class="plink" href="https://github.com/imajaydwivedi" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="sec-head reveal">
+    <div class="sec-label">// 05 — Certifications</div>
+    <div class="sec-title">Credentials &amp; Recognition</div>
+  </div>
+  <div class="certs">
+    <div class="cert reveal"><div class="badge-ic">🏆</div><div>
+      <h3>Tech Titan — AngelOne</h3>
+      <p>2022 · 10x performance optimization on production systems</p>
+    </div></div>
+    <div class="cert reveal"><div class="badge-ic">⭐</div><div>
+      <h3>Sapphire — United Health Group</h3>
+      <p>2017 · Recognized for innovation and automation</p>
+    </div></div>
+    <div class="cert reveal"><div class="badge-ic">🎓</div><div>
+      <h3>Microsoft Certified Professional — Database Querying</h3>
+      <p>October 2013</p>
+    </div></div>
+    <div class="cert reveal"><div class="badge-ic">🎓</div><div>
+      <h3>Microsoft Certified Professional — Database Administration</h3>
+      <p>December 2013</p>
+    </div></div>
+    <div class="cert reveal"><div class="badge-ic">📘</div><div>
+      <h3>BrentOzar Unlimited — Mastering SQL Server</h3>
+      <p>November 2022</p>
+    </div></div>
+    <div class="cert reveal"><div class="badge-ic">🛡️</div><div>
+      <h3>SQLSkills — Blackbelt Professional</h3>
+      <p>June 2023</p>
+    </div></div>
+    <div class="cert reveal"><div class="badge-ic">🏛️</div><div>
+      <h3>B.E. Electronics &amp; Communication Engineering</h3>
+      <p>RustamJi Institute of Technology, Gwalior · 2006 – 2010</p>
+    </div></div>
+  </div>
+  <a class="plink reveal" href="https://ajaydwivedi.com/go/rewards" style="display:inline-block;margin-top:22px" target="_blank" rel="noopener noreferrer">All recognitions →</a>
+</section>
+
+<section id="contact">
+  <div class="sec-head reveal">
+    <div class="sec-label">// 06 — Contact</div>
+    <div class="sec-title">Get In Touch</div>
+  </div>
+  <div class="contact-box reveal">
+    <h3>Open to Site Reliability Engineer roles</h3>
+    <p>Available on 7 days' notice, open to remote opportunities and relocation. If your services need someone who automates the toil, watches the right signals and keeps the pager quiet, let's talk.</p>
+    <div class="contact-links">
+      <a href="mailto:ajay.dwivedi2007@gmail.com" class="btn btn-primary magnetic">Email Me</a>
+      <a href="https://linkedin.com/in/imajaydwivedi" class="btn btn-ghost magnetic" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/imajaydwivedi" class="btn btn-ghost magnetic" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://ajaydwivedi.com" class="btn btn-ghost magnetic" target="_blank" rel="noopener noreferrer">Blog</a>
+      <a href="https://ajaydwivedi.com/go/recommendations" class="btn btn-ghost magnetic" target="_blank" rel="noopener noreferrer">Recommendations</a>
+      <a href="Ajay_Kumar_Dwivedi.pdf" class="btn btn-ghost magnetic" target="_blank" rel="noopener noreferrer">Download CV</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-clock">HYDERABAD, INDIA — <b id="clock">--:--:-- IST</b></div>
+  <div class="giant">Ajay Dwivedi</div>
+  <p>Built &amp; hosted on <b>GitHub Pages</b> · © 2026 <b>Ajay Kumar Dwivedi</b> · Site Reliability Engineer</p>
+</footer>
+
+<script>
+var fine = window.matchMedia('(pointer: fine)').matches;
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Preloader ---------- */
+(function(){
+  var pre = document.getElementById('preloader'), num = document.getElementById('plnum'), fill = document.getElementById('plfill');
+  if (!pre) return;
+  if (reduced) { pre.style.display = 'none'; return; }
+  var p = 0;
+  var iv = setInterval(function(){
+    p += Math.random() * 16 + 6;
+    if (p >= 100) { p = 100; clearInterval(iv); setTimeout(function(){ pre.classList.add('done'); setTimeout(function(){ pre.style.display = 'none'; }, 850); }, 180); }
+    num.textContent = Math.floor(p); fill.style.width = p + '%';
+  }, 110);
+  setTimeout(function(){ pre.style.display = 'none'; }, 4000); /* hard fallback */
+})();
+
+/* ---------- Custom cursor ---------- */
+if (fine && !reduced) {
+  document.documentElement.classList.add('has-cursor');
+  var dot = document.getElementById('cdot'), ring = document.getElementById('cring');
+  var mx = -100, my = -100, rx = -100, ry = -100;
+  document.addEventListener('mousemove', function(e){ mx = e.clientX; my = e.clientY; dot.style.left = mx + 'px'; dot.style.top = my + 'px'; });
+  (function loop(){ rx += (mx - rx) * .16; ry += (my - ry) * .16; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(loop); })();
+  document.querySelectorAll('a, .btn, .card, .skill, .cert, .stat').forEach(function(el){
+    el.addEventListener('mouseenter', function(){ ring.classList.add('grow'); });
+    el.addEventListener('mouseleave', function(){ ring.classList.remove('grow'); });
+  });
+}
+
+/* ---------- Scroll progress ---------- */
+var prog = document.getElementById('progress');
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+}, {passive: true});
+
+/* ---------- Magnetic buttons ---------- */
+if (fine && !reduced) {
+  document.querySelectorAll('.magnetic').forEach(function(btn){
+    btn.addEventListener('mousemove', function(e){
+      var r = btn.getBoundingClientRect();
+      var x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+      btn.style.transform = 'translate(' + x * .18 + 'px,' + y * .28 + 'px)';
+    });
+    btn.addEventListener('mouseleave', function(){ btn.style.transform = ''; });
+  });
+}
+
+/* ---------- 3D tilt cards ---------- */
+if (fine && !reduced) {
+  document.querySelectorAll('.tilt').forEach(function(card){
+    card.addEventListener('mousemove', function(e){
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = 'perspective(1100px) rotateY(' + (px * 6) + 'deg) rotateX(' + (-py * 6) + 'deg) translateY(-4px)';
+    });
+    card.addEventListener('mouseleave', function(){ card.style.transform = ''; });
+  });
+}
+
+/* ---------- Marquee: duplicate for seamless loop ---------- */
+var mt = document.getElementById('mtrack');
+if (mt) mt.innerHTML += mt.innerHTML;
+
+/* ---------- Scroll reveal ---------- */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+/* ---------- Animated counters ---------- */
+var cio = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if (!e.isIntersecting) return;
+    var el = e.target, target = +el.getAttribute('data-count'), t0 = null;
+    cio.unobserve(el);
+    function step(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / 1300, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+
+/* ---------- Live IST clock ---------- */
+(function(){
+  var c = document.getElementById('clock');
+  if (!c) return;
+  function upd(){ c.textContent = new Date().toLocaleTimeString('en-IN', {timeZone: 'Asia/Kolkata', hour12: false}) + ' IST'; }
+  upd(); setInterval(upd, 1000);
+})();
+</script>
+
 </body>
 </html>
